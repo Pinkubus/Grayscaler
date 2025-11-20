@@ -1,0 +1,61 @@
+/* Grayscale effect for YouTube thumbnails - works on all YouTube pages */
+.grayscale-thumbnail {
+  filter: grayscale(100%) !important;
+  transition: filter 0.3s ease !important;
+}
+
+.grayscale-thumbnail:hover {
+  filter: grayscale(0%) !important;
+}
+
+/* Specific targeting for rich item renderers */
+ytd-rich-item-renderer .grayscale-thumbnail {
+  filter: grayscale(100%) !important;
+}
+
+ytd-rich-item-renderer .grayscale-thumbnail:hover {
+  filter: grayscale(0%) !important;
+}
+
+/* Much broader target - applies grayscale directly to thumbnail images */
+ytd-thumbnail yt-image img,
+ytd-thumbnail img {
+  filter: grayscale(1) !important;
+  transition: filter 0.3s ease !important;
+}
+
+ytd-thumbnail yt-image img:hover,
+ytd-thumbnail img:hover {
+  filter: grayscale(0) !important;
+}
+
+/* Ensure playing videos remain in full color on all pages */
+video {
+  filter: none !important;
+}
+
+/* Specific targeting for YouTube video elements across all page types */
+ytd-video-preview video,
+ytd-player video,
+.html5-video-container video,
+ytd-watch-flexy video,
+.video-stream {
+  filter: none !important;
+}
+
+/* Additional protection for mobile YouTube */
+ytm-player video,
+.player-container video {
+  filter: none !important;
+}
+
+/* Ensure live streams and premieres aren't grayscaled when playing */
+.ytp-live .html5-video-container video,
+.ytp-live-badge + * video {
+  filter: none !important;
+}
+
+/* Channel page video players */
+ytd-channel-video-player-renderer video {
+  filter: none !important;
+}
